@@ -25,9 +25,20 @@ fun BeatIndicator(
     isPlaying: Boolean,
     modifier: Modifier = Modifier
 ) {
+    // 使用 LaunchedEffect 监听 beatCount 变化，触发动画
+    var animationTrigger by remember { mutableStateOf(false) }
+    
+    LaunchedEffect(beatCount) {
+        if (beatCount > 0 && isPlaying) {
+            animationTrigger = true
+            kotlinx.coroutines.delay(100)  // 动画持续时间
+            animationTrigger = false
+        }
+    }
+    
     // 缩放动画
     val scale by animateFloatAsState(
-        targetValue = if (beatCount > 0 && isPlaying) 1.3f else 1f,
+        targetValue = if (animationTrigger) 1.3f else 1f,
         animationSpec = tween(
             durationMillis = 100,
             easing = LinearOutSlowInEasing
