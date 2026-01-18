@@ -74,6 +74,24 @@ class MetronomeViewModel(application: Application) : AndroidViewModel(applicatio
             .coerceAtLeast(BpmConstants.MIN_BPM)
         setBpm(newBpm)
     }
+
+    /**
+     * 增加 BPM（步进 1）- 精确微调
+     */
+    fun increaseBpmByOne() {
+        val newBpm = (_state.value.bpm + 1)
+            .coerceAtMost(BpmConstants.MAX_BPM)
+        setBpm(newBpm)
+    }
+
+    /**
+     * 减少 BPM（步进 1）- 精确微调
+     */
+    fun decreaseBpmByOne() {
+        val newBpm = (_state.value.bpm - 1)
+            .coerceAtLeast(BpmConstants.MIN_BPM)
+        setBpm(newBpm)
+    }
     
     /**
      * 切换播放/停止状态

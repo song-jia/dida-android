@@ -1,8 +1,6 @@
 package com.jia.dida.ui.components
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -14,19 +12,19 @@ import com.jia.dida.data.model.BpmConstants
 
 /**
  * BPM 控制组件
- * 包含滑块和增减按钮
+ * 包含滑块和微调按钮
  * 
  * @param bpm 当前 BPM 值
- * @param onBpmChange 滑块拖动时的回调
- * @param onIncrease 点击增加按钮的回调
- * @param onDecrease 点击减少按钮的回调
+ * @param onBpmChange 滑块拖动时的回调（自动四舍五入到 5 的倍数）
+ * @param onIncreaseByOne 点击 +1 按钮的回调
+ * @param onDecreaseByOne 点击 -1 按钮的回调
  */
 @Composable
 fun BpmControl(
     bpm: Int,
     onBpmChange: (Int) -> Unit,
-    onIncrease: () -> Unit,
-    onDecrease: () -> Unit,
+    onIncreaseByOne: () -> Unit,
+    onDecreaseByOne: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -41,36 +39,39 @@ fun BpmControl(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // 减少按钮
+            // 减少按钮（-1，用于精确微调）
             FilledTonalIconButton(
-                onClick = onDecrease,
+                onClick = onDecreaseByOne,
                 enabled = bpm > BpmConstants.MIN_BPM
             ) {
                 Text(
-                    text = "−",
-                    fontSize = 24.sp,
+                    text = "-1",
+                    fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
             }
             
-            // 滑块
+            // 滑块（步进为 5 的倍数，用于快速粗调）
             Slider(
                 value = bpm.toFloat(),
-                onValueChange = { onBpmChange(it.toInt()) },
+                onValueChange = { 
+                    val roundedValue = ((it.toInt() + 2) / 5) * 5
+                    onBpmChange(roundedValue) 
+                },
                 valueRange = BpmConstants.MIN_BPM.toFloat()..BpmConstants.MAX_BPM.toFloat(),
-                steps = (BpmConstants.MAX_BPM - BpmConstants.MIN_BPM) - 1,
+                steps = (BpmConstants.MAX_BPM - BpmConstants.MIN_BPM) / 5 - 1,
                 modifier = Modifier.weight(1f)
             )
             
-            // 增加按钮
+            // 增加按钮（+1，用于精确微调）
             FilledTonalIconButton(
-                onClick = onIncrease,
+                onClick = onIncreaseByOne,
                 enabled = bpm < BpmConstants.MAX_BPM
             ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "增加 BPM",
-                    modifier = Modifier.size(24.dp)
+                Text(
+                    text = "+1",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
                 )
             }
         }

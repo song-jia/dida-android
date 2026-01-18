@@ -50,8 +50,8 @@ fun MetronomeScreen(
                 BpmControl(
                     bpm = state.bpm,
                     onBpmChange = { viewModel.setBpm(it) },
-                    onIncrease = { viewModel.increaseBpm() },
-                    onDecrease = { viewModel.decreaseBpm() }
+                    onIncreaseByOne = { viewModel.increaseBpmByOne() },
+                    onDecreaseByOne = { viewModel.decreaseBpmByOne() }
                 )
             }
         }
